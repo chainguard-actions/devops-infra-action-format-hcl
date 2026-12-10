@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,11 +16,11 @@ Action **devops-infra--action-format-hcl/v1.1.2** was hardened automatically. 1 
 
 ### unpinned-uses (severity: high)
 
-The action.yml uses a Docker image reference with a mutable version tag instead of an immutable SHA digest. The reference `docker://devopsinfra/action-format-hcl:v1.1.2` uses the tag `v1.1.2`, which can be silently replaced by a different (potentially malicious) image at any time. It should be pinned to a SHA digest, e.g. `docker://devopsinfra/action-format-hcl@sha256:<64-hex-char-digest> # v1.1.2`.
+Docker action references a mutable image tag instead of a SHA digest: `image: docker://devopsinfra/action-format-hcl:v1.1.2`. Pin to `devopsinfra/action-format-hcl@sha256:<digest> # v1.1.2`.
 
 Locations:
 
-- `action.yml:40`
+- `action.yml:37`
 
 ## Iteration Notes
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned the Docker image reference in action.yml from `docker://devopsinfra/action-format-hcl:v1.1.2` to `docker://devopsinfra/action-format-hcl:v1.1.2@sha256:aa0d53aa6d6a03d6c092a1d549996e2f7a62721b61104e261683a5fff7223a34`. The `docker://` scheme and `:v1.1.2` tag are preserved inline alongside the immutable digest.
+Pinned runs.image to docker://devopsinfra/action-format-hcl:v1.1.2@sha256:aa0d53aa6d6a03d6c092a1d549996e2f7a62721b61104e261683a5fff7223a34, keeping the docker:// scheme and the tag inline.
 
