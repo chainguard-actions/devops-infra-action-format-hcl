@@ -1,6 +1,11 @@
 {
   "owner": "devops-infra",
   "repo": "action-format-hcl",
-  "version": "",
-  "url": "https://github.com/devops-infra/action-format-hcl"
+  "version": "v1.1.5",
+  "commit_sha": "1363f001db1b93e3db5107fe2f8d4a65dd6b2a12",
+  "url": "https://github.com/devops-infra/action-format-hcl",
+  "policy_sha": "374911c4be584df24e6da57af2d990570ef0f859",
+  "test_policy_sha": "843adf9e4b8f85d0c08b27b9d0b09dd094b54702",
+  "test_agent_version": "2",
+  "harden_agent_version": "2"
 }
